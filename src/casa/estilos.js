@@ -2,11 +2,11 @@
 // Cada estilo dice qué mueble, color y terminación van en cada lugar. Las reglas de abajo
 // deciden dónde: cama contra la pared, sofá frente a la mesa ratona, puertas y ventanas libres.
 export const ESTILOS = {
-  nordico: { n: 'Nórdico', d: 'maderas claras, blancos y texturas suaves', col: ['#dcc7a6', '#efe9e0', '#b0b7a4'], piso: ['tablas', 0], hum: ['porcelanato', 0], pared: ['pintura', 0], ac: ['pintura', 2], acD: ['pintura', 4], bano: ['marmol', 0], wd: 0, m: { sofa: ['sofaCanal', 0], sillon: ['sillonBoucle', 0], ratona: ['mesaRatona'], chica: ['mesaPiedra'], tv: ['muebleTV'], alf: ['alfombraLana', 0], pie: ['lampara'], planta: ['arbol'], planta2: ['planta'], cuadro: ['cuadroC'], mesa: ['mesaRect'], silla: ['sillaRoble', 0], cen: ['colgantePlisado'], flor: ['florero'], biblio: ['biblioteca'], cama: ['cama2', 0], cama1: ['cama1', 0], mesita: ['mesitaLuz', 0], velador: ['velador'], ropero: ['ropero3', 0], ropero2: ['ropero2', 0], comoda: ['comoda', 0], alfD: ['alfombraLana', 0], cenD: ['colgantePlisado'], cuadroD: ['cuadroC'], desk: ['escritorio', 0] } },
-  minimalista: { n: 'Minimalista', d: 'pocas piezas, grises cálidos y superficies lisas', col: ['#c4c1bb', '#efe9e0', '#9c9993'], piso: ['cemento', 0], hum: ['cemento', 0], pared: ['pintura', 0], ac: ['microcemento', 0], acD: ['microcemento', 2], bano: ['microcemento', 2], wd: 2, m: { sofa: ['sofaCanal', 1], sillon: ['sillonBoucle', 1], ratona: ['mesaPiedra'], tv: ['muebleTV'], alf: ['alfombraLana', 0], pie: ['lamparaArco'], planta: ['arbol'], mesa: ['mesaRect'], silla: ['sillaRoble', 6], cen: ['colganteGlobo'], cama: ['cama2', 1], cama1: ['cama1', 1], mesita: ['mesitaLuz', 0], velador: ['velador'], ropero: ['ropero3', 0], ropero2: ['ropero2', 0], alfD: ['alfombraLana', 0], cenD: ['colganteGlobo'], desk: ['escritorio', 0] } },
-  industrial: { n: 'Industrial', d: 'ladrillo, cemento, cuero y negro', col: ['#a5654a', '#9c9993', '#3d342f'], piso: ['cemento', 1], hum: ['cemento', 1], pared: ['pintura', 0], ac: ['ladrillo', 0], acD: ['ladrillo', 0], bano: ['microcemento', 4], wd: 2, m: { sofa: ['sofaCuero'], sillon: ['sillaTerciopelo', 2], ratona: ['mesaRatona'], chica: ['mesaPiedra'], tv: ['muebleTV'], alf: ['alfombraPersa'], pie: ['lamparaArco'], planta: ['arbol'], planta2: ['planta'], cuadro: ['cuadroC'], mesa: ['mesaRect'], silla: ['sillaRoble', 6], cen: ['colganteCampana'], biblio: ['biblioteca'], cama: ['cama2', 6], cama1: ['cama1', 6], mesita: ['mesitaLuz', 5], velador: ['lamparaMesa'], ropero: ['ropero3', 5], ropero2: ['ropero2', 5], comoda: ['comoda', 5], alfD: ['alfombraPersa'], cenD: ['colganteCampana'], cuadroD: ['cuadroC'], desk: ['escritorio', 5] } },
-  bohemio: { n: 'Bohemio', d: 'color, plantas, fibras y alfombras con historia', col: ['#cfb691', '#d9ccb6', '#2f4d59'], piso: ['espiga', 1], hum: ['calcareo', 3], pared: ['pintura', 1], ac: ['empapelado', 1], acD: ['pintura', 3], bano: ['microcemento', 3], wd: 1, m: { sofa: ['sofaTerciopelo', 2], sillon: ['sillaTerciopelo', 3], ratona: ['mesaRatona'], chica: ['pufSeda', 5], tv: ['muebleTV'], alf: ['alfombraPersa'], pie: ['lampara'], planta: ['arbol'], planta2: ['planta'], cuadro: ['cuadroC'], mesa: ['mesaComedor'], silla: ['sillaRoble', 2], cen: ['colgantePlisado'], flor: ['florero'], biblio: ['biblioteca'], cama: ['cama2', 3], cama1: ['cama1', 5], mesita: ['mesitaLuz', 4], velador: ['velador'], ropero: ['ropero3', 1], ropero2: ['ropero2', 1], comoda: ['comoda', 2], alfD: ['alfombraYute'], cenD: ['colgantePlisado'], cuadroD: ['cuadroC'], desk: ['escritorio', 2] } },
-  clasico: { n: 'Clásico', d: 'nogal, terciopelo azul y paredes empapeladas', col: ['#90745f', '#d9ccb6', '#8fa2b3'], piso: ['espiga', 2], hum: ['porcelanato', 1], pared: ['pintura', 1], ac: ['empapelado', 2], acD: ['empapelado', 0], bano: ['marmol', 1], wd: 2, m: { sofa: ['sofaTerciopelo', 4], sillon: ['sillaTerciopelo', 4], ratona: ['mesaRatona'], chica: ['mesaPiedra'], tv: ['muebleTV'], alf: ['alfombraPersa'], pie: ['lampara'], planta: ['arbol'], planta2: ['planta'], cuadro: ['cuadroC'], mesa: ['mesaRect'], silla: ['sillaRoble', 0], cen: ['colganteGlobo'], flor: ['florero'], biblio: ['biblioteca'], cama: ['cama2', 4], cama1: ['cama1', 4], mesita: ['mesitaLuz', 0], velador: ['lamparaMesa'], ropero: ['ropero3', 0], ropero2: ['ropero2', 0], comoda: ['comoda', 3], alfD: ['alfombraLana', 0], cenD: ['colganteGlobo'], cuadroD: ['cuadroC'], desk: ['escritorio', 0] } }
+  nordico: { n: 'Nórdico', coc: 0, d: 'maderas claras, blancos y texturas suaves', col: ['#dcc7a6', '#efe9e0', '#b0b7a4'], piso: ['tablas', 0], hum: ['porcelanato', 0], pared: ['pintura', 0], ac: ['pintura', 2], acD: ['pintura', 4], bano: ['marmol', 0], wd: 0, m: { sofa: ['sofaCanal', 0], sillon: ['sillonBoucle', 0], ratona: ['mesaRatona'], chica: ['mesaPiedra'], tv: ['muebleTV'], alf: ['alfombraLana', 0], pie: ['lampara'], planta: ['arbol'], planta2: ['planta'], cuadro: ['cuadroC'], mesa: ['mesaRect'], silla: ['sillaRoble', 0], cen: ['colgantePlisado'], flor: ['florero'], biblio: ['biblioteca'], cama: ['cama2', 0], cama1: ['cama1', 0], mesita: ['mesitaLuz', 0], velador: ['velador'], ropero: ['ropero3', 0], ropero2: ['ropero2', 0], comoda: ['comoda', 0], alfD: ['alfombraLana', 0], cenD: ['colgantePlisado'], cuadroD: ['cuadroC'], desk: ['escritorio', 0] } },
+  minimalista: { n: 'Minimalista', coc: 1, d: 'pocas piezas, grises cálidos y superficies lisas', col: ['#c4c1bb', '#efe9e0', '#9c9993'], piso: ['cemento', 0], hum: ['cemento', 0], pared: ['pintura', 0], ac: ['microcemento', 0], acD: ['microcemento', 2], bano: ['microcemento', 2], wd: 2, m: { sofa: ['sofaCanal', 1], sillon: ['sillonBoucle', 1], ratona: ['mesaPiedra'], tv: ['muebleTV'], alf: ['alfombraLana', 0], pie: ['lamparaArco'], planta: ['arbol'], mesa: ['mesaRect'], silla: ['sillaRoble', 6], cen: ['colganteGlobo'], cama: ['cama2', 1], cama1: ['cama1', 1], mesita: ['mesitaLuz', 0], velador: ['velador'], ropero: ['ropero3', 0], ropero2: ['ropero2', 0], alfD: ['alfombraLana', 0], cenD: ['colganteGlobo'], desk: ['escritorio', 0] } },
+  industrial: { n: 'Industrial', coc: 5, d: 'ladrillo, cemento, cuero y negro', col: ['#a5654a', '#9c9993', '#3d342f'], piso: ['cemento', 1], hum: ['cemento', 1], pared: ['pintura', 0], ac: ['ladrillo', 0], acD: ['ladrillo', 0], bano: ['microcemento', 4], wd: 2, m: { sofa: ['sofaCuero'], sillon: ['sillaTerciopelo', 2], ratona: ['mesaRatona'], chica: ['mesaPiedra'], tv: ['muebleTV'], alf: ['alfombraPersa'], pie: ['lamparaArco'], planta: ['arbol'], planta2: ['planta'], cuadro: ['cuadroC'], mesa: ['mesaRect'], silla: ['sillaRoble', 6], cen: ['colganteCampana'], biblio: ['biblioteca'], cama: ['cama2', 6], cama1: ['cama1', 6], mesita: ['mesitaLuz', 5], velador: ['lamparaMesa'], ropero: ['ropero3', 5], ropero2: ['ropero2', 5], comoda: ['comoda', 5], alfD: ['alfombraPersa'], cenD: ['colganteCampana'], cuadroD: ['cuadroC'], desk: ['escritorio', 5] } },
+  bohemio: { n: 'Bohemio', coc: 2, d: 'color, plantas, fibras y alfombras con historia', col: ['#cfb691', '#d9ccb6', '#2f4d59'], piso: ['espiga', 1], hum: ['calcareo', 3], pared: ['pintura', 1], ac: ['empapelado', 1], acD: ['pintura', 3], bano: ['microcemento', 3], wd: 1, m: { sofa: ['sofaTerciopelo', 2], sillon: ['sillaTerciopelo', 3], ratona: ['mesaRatona'], chica: ['pufSeda', 5], tv: ['muebleTV'], alf: ['alfombraPersa'], pie: ['lampara'], planta: ['arbol'], planta2: ['planta'], cuadro: ['cuadroC'], mesa: ['mesaComedor'], silla: ['sillaRoble', 2], cen: ['colgantePlisado'], flor: ['florero'], biblio: ['biblioteca'], cama: ['cama2', 3], cama1: ['cama1', 5], mesita: ['mesitaLuz', 4], velador: ['velador'], ropero: ['ropero3', 1], ropero2: ['ropero2', 1], comoda: ['comoda', 2], alfD: ['alfombraYute'], cenD: ['colgantePlisado'], cuadroD: ['cuadroC'], desk: ['escritorio', 2] } },
+  clasico: { n: 'Clásico', coc: 3, d: 'nogal, terciopelo azul y paredes empapeladas', col: ['#90745f', '#d9ccb6', '#8fa2b3'], piso: ['espiga', 2], hum: ['porcelanato', 1], pared: ['pintura', 1], ac: ['empapelado', 2], acD: ['empapelado', 0], bano: ['marmol', 1], wd: 2, m: { sofa: ['sofaTerciopelo', 4], sillon: ['sillaTerciopelo', 4], ratona: ['mesaRatona'], chica: ['mesaPiedra'], tv: ['muebleTV'], alf: ['alfombraPersa'], pie: ['lampara'], planta: ['arbol'], planta2: ['planta'], cuadro: ['cuadroC'], mesa: ['mesaRect'], silla: ['sillaRoble', 0], cen: ['colganteGlobo'], flor: ['florero'], biblio: ['biblioteca'], cama: ['cama2', 4], cama1: ['cama1', 4], mesita: ['mesitaLuz', 0], velador: ['lamparaMesa'], ropero: ['ropero3', 0], ropero2: ['ropero2', 0], comoda: ['comoda', 3], alfD: ['alfombraLana', 0], cenD: ['colganteGlobo'], cuadroD: ['cuadroC'], desk: ['escritorio', 0] } }
 };
 
 // qué es cada ambiente: el nombre que puso el usuario y, si no puso, una suposición por tamaño
@@ -25,6 +25,8 @@ export function amueblarSolo(E3, S) {
   const rotulo = (x, z) => { const px = Math.floor(d.ox + x * d.ex), pz = Math.floor(d.oz + z * d.ez); if (px < 0 || pz < 0 || px >= d.W || pz >= d.H) return 0; const l = d.L[pz * d.W + px]; return d.R.some(r => r.id === l) ? l : 0; };
   const rooms = d.R.map(r => ({ ...r, x0: (r.b[0] - d.ox) / d.ex, x1: (r.b[2] + 1 - d.ox) / d.ex, z0: (r.b[1] - d.oz) / d.ez, z1: (r.b[3] + 1 - d.oz) / d.ez }));
   const U = usos(rooms), fines = [];
+  // toda casa tiene cocina: en el ambiente que se llama así y, si no hay, integrada al living
+  const porTam = [...rooms].sort((a, b) => b.m2 - a.m2), conCocina = ['cocina', 'living', 'comedor', 'dorm'].map(u => porTam.find(r => U.get(r.id) === u)).find(Boolean);
   const caja = (cx, cz, hx, hz, ry) => ({ cx, cz, hx, hz, c: Math.cos(ry), s: Math.sin(ry) });
   // ¿se pisan dos rectángulos girados? (ejes separadores)
   const chocan = (a, b) => [[a.c, -a.s], [a.s, a.c], [b.c, -b.s], [b.s, b.c]].every(([x, z]) => { const r = q => q.hx * Math.abs(q.c * x - q.s * z) + q.hz * Math.abs(q.s * x + q.c * z); return Math.abs((a.cx - b.cx) * x + (a.cz - b.cz) * z) < r(a) + r(b); });
@@ -149,6 +151,36 @@ export function amueblarSolo(E3, S) {
       return false;
     }
 
+    /* ----- cocina: módulos en fila contra una pared, y las alacenas arriba ----- */
+    function cocina() {
+      const H1 = 'heladera', B = 'bajoMesada', P = 'bacha', C = 'cocinaHorno';
+      const colgarEn = (k, p, t) => { const it = crear(k, S.coc, S.wd), [x, z] = punto(p, t, 0); if (colgar(it, x, z) && Math.hypot(it.x - x, it.z - z) < .1) sumar(it); else tirar(it); };
+      let conHeladera = false, puesta = false;
+      // en un living chico la cocina va corta, así queda lugar para el sillón
+      const FILAS = [[H1, B, P, B, C], [H1, P, B, C], [H1, P, C], [P, C], [C]];
+      for (const fila of U.get(R.id) === 'living' && R.m2 < 24 ? FILAS.slice(R.m2 < 14 ? 3 : 2) : FILAS) {
+        const its = fila.map(k => crear(k, S.coc, S.wd)), total = its.reduce((s, q) => s + 2 * q.half[0], 0);
+        const L = [];
+        for (const p of PAREDES) for (const hueco of [.02, .09]) for (let i = 0, n = Math.floor((p.L - total) / .1 + .2); i <= n; i++) for (const orden of [its, [...its].reverse()]) {
+          const t0 = p.a + Math.max(0, n ? (p.L - total) * i / n : (p.L - total) / 2); let t = t0;
+          const sitios = orden.map(it => { const c = t + it.half[0], [x, z] = punto(p, c, it.half[1] + hueco); t += 2 * it.half[0]; return { it, x, z, t: c }; });
+          if (!sitios.every(q => { const g = huella(q.it, q.x, q.z, p.ry), [x, z] = origen(q.it, q.x, q.z, p.ry); return adentro(q.x, q.z) && cabe(q.it, g, q.it.h > 1.15) && entra(q.it, x, z, p.ry); })) continue;
+          // mejor arrancando en un rincón, lejos de las puertas y con la heladera en una punta
+          L.push({ p, sitios, q: esquina(p, t0 + total / 2, total / 2) * 3 + lejosPuertas(sitios[0].x, sitios[0].z) * .4 + Math.min(p.L, 4) * .2 - hueco });
+        }
+        L.sort((a, b) => b.q - a.q);
+        const l = L.slice(0, 40).find(l => llega(l.sitios.map(q => huella(q.it, q.x, q.z, l.p.ry))) >= alcance);
+        if (!l) { its.forEach(tirar); continue; }
+        for (const q of l.sitios) { [q.it.x, q.it.z] = origen(q.it, q.x, q.z, l.p.ry); q.it.ry = l.p.ry; sumar(q.it); puestos.push(huella(q.it, q.x, q.z, l.p.ry)); }
+        for (const q of l.sitios) { const [x, z] = punto(l.p, q.t, .62 + .4); zonas.push(caja(x, z, q.it.half[0], .4, l.p.ry)); } // lugar para pararse adelante
+        for (const q of l.sitios) if (fila.includes(B) && q.it.h < 1.6) colgarEn('alacena', l.p, q.t);
+        conHeladera = fila.includes(H1); puesta = true; break;
+      }
+      if (!conHeladera) { const it = crear(H1, undefined, S.wd); ubicar(it, contra(it, (p, t, x, z) => esquina(p, t, it.half[0]) * 3 + lejosPuertas(x, z) * .4), { aire: .02 }); }
+      return puesta;
+    }
+    if (R === conCocina) cocina();
+
     /* ----- cada tipo de ambiente ----- */
     if (uso === 'living') {
       const conComedor = ![...U.values()].includes('comedor') && R.m2 > 14;
@@ -158,6 +190,8 @@ export function amueblarSolo(E3, S) {
       const luzDe = (x, z) => Math.min(3, altas.reduce((s, q) => s + (Math.hypot(q.cx - x, q.cz - z) < 3 ? 2 * Math.max(q.hx, q.hz) : 0), 0));
       let sofa = nueva('sofa');
       sofa = ubicar(sofa, contra(sofa, (p, t, x, z, bajo) => { const f = fondo(...punto(p, t, .15), p.n); return Math.min(f, 3.6) + Math.min(p.L, 4) * .5 + centrado(p, t) + lejosPuertas(x, z) * .6 - (f < 2.2 ? 3 : 0) - (bajo ? 1.4 : 0) + (hayTele(x, z, p.n) ? 3 : 0) + luzDe(x + p.n[0] * 1.2, z + p.n[1] * 1.2); }), { aire: .02 });
+      // si el sofá del estilo no entra, uno más chico
+      for (const k of ['sofaTerciopelo', 'sofaCuero']) if (!sofa) { const it = crear(k, undefined, S.wd); sofa = ubicar(it, contra(it, (p, t, x, z, bajo) => Math.min(fondo(...punto(p, t, .15), p.n), 3.6) + centrado(p, t) + lejosPuertas(x, z) * .6 - (bajo ? 1.4 : 0)), { aire: .01 }); }
       let centro = null;
       if (sofa) {
         const l = sofa.lugar, n = l.p.n, u = l.p.u, al = (f, s = 0) => [l.x + n[0] * f + u[0] * s, l.z + n[1] * f + u[1] * s];

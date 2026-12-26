@@ -72,7 +72,20 @@ export function lados(p, am, f) { const [x0, y0, x1, y1] = f.r, d = p.tw * .6 + 
 function hoja(p, f) { const { W, H, th } = p, a = f.ax ? f.r[1] : f.r[0], b = f.ax ? f.r[3] : f.r[2], c0 = f.ax ? f.r[0] : f.r[1], c1 = f.ax ? f.r[2] : f.r[3], L = b - a; let best = null;
   for (const punta of [0, 1]) for (const s of [-1, 1]) for (let o = -.12; o <= .22; o += 1 / Math.max(8, L)) { const u = Math.round(punta ? b - o * L : a + o * L); let n = 0, t = 0; for (let d = .15 * L; d < .82 * L; d++) { const v = Math.round(s < 0 ? c0 - d : c1 + d), x = f.ax ? v : u, y = f.ax ? u : v; if (x < 0 || y < 0 || x >= W || y >= H) continue; t++; n += th[y * W + x] && !p.M[y * W + x] ? 1 : 0; } const q = n / Math.max(1, t); if (t > 4 && q > .72 && (!best || q > best.q)) best = { q, punta, s }; }
   return best; }
+// Planos de línea fina: la pared son dos líneas y en el medio queda blanco. Se pintan esas franjas largas y angostas.
+function rellenar(rgba, W, H) {
+  const N = W * H, claro = new Uint8Array(N); for (let i = 0; i < N; i++) { const j = i * 4; claro[i] = Math.min(rgba[j], rgba[j + 1], rgba[j + 2]) < 200 ? 0 : 1; } // los marcos de color (puertas) también cierran la pared
+  const c = partes(claro, W, H), D = distancia(claro, W, H), ancho = new Float32Array(c.S.length), big = Math.max(W, H); for (let i = 0; i < N; i++) { const l = c.L[i]; if (l && D[i] > ancho[l]) ancho[l] = D[i]; }
+  const pared = c.S.map((s, i) => !!s && !s.borde && ancho[i] >= 1.5 && ancho[i] <= .018 * big && Math.max(s.x1 - s.x0, s.y1 - s.y0) > .05 * big), O = new Uint8ClampedArray(rgba);
+  for (let i = 0; i < N; i++) if (pared[c.L[i]] || !claro[i]) O.fill(0, i * 4, i * 4 + 3);
+  return O;
+}
 export function leerTodo(rgba, W, H, k, pm) {
+  const p = leerUno(rgba, W, H, k, pm); if (p.am.R.length > 1) return p;
+  // casi no encontró ambientes: probar como plano de línea fina
+  const q = leerUno(rellenar(rgba, W, H), W, H, k, pm); return q.am.R.length > p.am.R.length ? q : p;
+}
+function leerUno(rgba, W, H, k, pm) {
   const p = leerPlano(rgba, W, H, k); let A = buscarAberturas(p, pm || (p.lado / 9)), m = pm || p.lado / 9, am;
   if (!pm) { const d = A.filter(f => f.tipo === 'puerta' && hoja(p, f)).map(f => f.L); if (d.length > 1) { m = Math.min(1.7, Math.max(.6, mediana(d) / .78 / m)) * m; A = buscarAberturas(p, m); } }
   am = ambientes(p, A, m); A = A.filter(f => !f.fr || lados(p, am, f).some(l => l === -1)); am = ambientes(p, A, m);
