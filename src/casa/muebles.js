@@ -75,7 +75,7 @@ export function amoblar(THREE, C, V) {
   const prendidas = () => { grupo.updateMatrixWorld(true); return items.filter(q => q.o.l).map(q => ({ p: new THREE.Vector3(...q.o.l).applyMatrix4(q.G.matrixWorld), R: ambiente(q.x, q.z).id })); };
   const cambio = () => { sombras(); aroSel(); V.lamparas(prendidas()); V.redibujar(); };
   // las posiciones se guardan en píxeles del plano: aguantan que se corrija y se vuelva a armar
-  const guardar = () => { memo = items.map(q => ({ id: q.id, u: d.ox + q.x * d.ex, v: d.oz + q.z * d.ez, ry: q.ry, col: q.col, wd: q.wd })); };
+  const guardar = () => { memo = items.map(q => ({ id: q.id, u: d.ox + q.x * d.ex, v: d.oz + q.z * d.ez, ry: q.ry, col: q.col, wd: q.wd })); V.guardado?.(); };
 
   /* ----- poner y sacar ----- */
   function crear(id, col, wd) {
@@ -102,7 +102,7 @@ export function amoblar(THREE, C, V) {
   }
 
   /* ----- estilos ----- */
-  let estilo = null;
+  let estilo = null, fiel = false; // fiel: es la misma casa, cada mueble vuelve donde estaba
   function vaciar() { items.forEach(it => { grupo.remove(it.G); it.mats.forEach(m => m.dispose()); }); items = []; sel = null; }
   function estilar(k) {
     vaciar(); estilo = k;
@@ -185,13 +185,13 @@ export function amoblar(THREE, C, V) {
 
   /* ----- entrar a una casa ----- */
   function cargar(D, escena, E3) {
-    items.forEach(it => it.mats.forEach(m => m.dispose())); items = []; grupo.clear(); estilo = null; sel = null; drag = null; panel = 'ini';
+    items.forEach(it => it.mats.forEach(m => m.dispose())); items = []; grupo.clear(); sel = null; drag = null; panel = 'ini';
     d = D; sc = escena; muros = [];
     for (const v of d.CT) for (let i = 0; i < v.length; i++) { const a = v[i], b = v[(i + 1) % v.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L > .1) muros.push({ a, L, u: [(b[0] - a[0]) / L, (b[1] - a[1]) / L], n: [(b[1] - a[1]) / L, -(b[0] - a[0]) / L] }); }
     refrescar(E3);
     sc.add(grupo, rg);
-    for (const m of memo) { const it = crear(m.id, m.col, m.wd); it.ry = m.ry; const x = (m.u - d.ox) / d.ex, z = (m.v - d.oz) / d.ez; if (it.o.w ? colgar(it, x, z) : mover(it, x, z) || acomodar(it, x, z)) sumar(it); else it.mats.forEach(q => q.dispose()); }
-    guardar(); ui(); cambio();
+    for (const m of memo) { if (!C.info(m.id)) continue; const it = crear(m.id, m.col, m.wd); it.ry = m.ry; const x = (m.u - d.ox) / d.ex, z = (m.v - d.oz) / d.ez; if (it.o.w ? colgar(it, x, z) : fiel ? (it.x = x, it.z = z, true) : mover(it, x, z) || acomodar(it, x, z)) sumar(it); else it.mats.forEach(q => q.dispose()); }
+    fiel = false; guardar(); ui(); cambio();
   }
   function refrescar(E3) { envs = E3; if (!d) return; env0 = envs[[...d.R].sort((a, b) => b.a - a.a)[0].id]?.pm; items.forEach(vestir); }
   // antes de cada cuadro: desde arriba, los cuadros de las paredes de este lado no se ven
@@ -200,5 +200,5 @@ export function amoblar(THREE, C, V) {
   const bloquea = (x, z) => items.some(q => { if (q.rug || q.o.c || q.o.s || (q.o.w && q.id !== 'mesaFlotante')) return false; const c = Math.cos(q.ry), s = Math.sin(q.ry), dx = x - q.x, dz = z - q.z, lx = dx * c - dz * s - q.c[0], lz = dx * s + dz * c - q.c[1]; return Math.abs(lx) < q.half[0] + .14 && Math.abs(lz) < q.half[1] + .14; });
   const ocupados = () => new Set(items.map(q => ambiente(q.x, q.z).id));
 
-  return { cargar, refrescar, down, move, up, tap, antes, bloquea, ocupados, nuevo, sacar, elegir, ir, estilar, aro: aroSel, olvidar() { memo = []; }, cancelar() { drag = null; }, get items() { return items; }, get sel() { return sel; } };
+  return { cargar, refrescar, down, move, up, tap, antes, bloquea, ocupados, nuevo, sacar, elegir, ir, estilar, aro: aroSel, olvidar() { memo = []; estilo = null; }, get estado() { return { lista: memo, estilo }; }, restaurar(q) { memo = q.lista; estilo = q.estilo; fiel = true; }, cancelar() { drag = null; }, get items() { return items; }, get sel() { return sel; } };
 }

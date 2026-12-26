@@ -5,7 +5,8 @@ import { revestir } from './materiales.js';
 import { abrirCatalogo } from './catalogo.js';
 import { amoblar } from './muebles.js';
 /* ---------- VISOR 3D ---------- */
-export async function iniciar3D(lz) {
+// recuerdo (opcional): { leer(), escribir(estado) } para que lo armado no se pierda al recargar
+export async function iniciar3D(lz, recuerdo) {
   const THREE = await import('three'), gl = new THREE.WebGLRenderer({ canvas: lz, antialias: true, powerPreference: 'high-performance' }); gl.setPixelRatio(Math.min(2, devicePixelRatio)); gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = .72; gl.localClippingEnabled = true; // el tono es para los muebles; la casa ya viene con su luz
   const { canvas, tex, rr, rnd, boucleTex, weaveTex, noiseTex, woodTex, artTV, artPrint, relieve, DIB } = crearTex(THREE, gl);
   const mapa = (k, w, h) => { const t = tex(DIB[k](), true); t.repeat.set(1 / w, 1 / h); return t; }, MT = {}, mat = k => MT[k] ||= new THREE.MeshBasicMaterial({ vertexColors: true, color: { pared: '#efe9e0', dintel: '#efe9e0', techo: '#f4f1ec', zocalo: '#f7f4ef', marco: '#f8f6f2', mesada: '#ebe7e0', madera: '#e6cba6', porcelanato: '#ffffff' }[k], ...(k === 'madera' ? { map: mapa('tablas', 3.2, 1.6) } : k === 'porcelanato' ? { map: mapa('porcelanato', 2.4, 2.4) } : {}) });
@@ -47,7 +48,7 @@ export async function iniciar3D(lz) {
   // sin lista rehace toda la casa; con lista, solo esos ambientes
   function reflejar(cuales) { clearTimeout(pendiente); porMirar.clear(); const viejos = envs, nuevos = capturar(cuales); envs = cuales ? { ...viejos, ...nuevos } : nuevos; M.ambientar(envs); mb?.refrescar(envs); for (const id in viejos) if (viejos[id] !== envs[id]) viejos[id].soltar(); sucio = true; }
   // al cambiar un color se vuelve a mirar el ambiente, pero recién cuando el dedo para
-  const cambio = cuales => { sucio = true; cuales.forEach(id => porMirar.add(id)); clearTimeout(pendiente); pendiente = setTimeout(() => reflejar(new Set(porMirar)), 250); };
+  const cambio = cuales => { sucio = true; anotar(); cuales.forEach(id => porMirar.add(id)); clearTimeout(pendiente); pendiente = setTimeout(() => reflejar(new Set(porMirar)), 250); };
   function hora(n) {
     noche = n; for (const o of propios) { const u = o.geometry.userData; if (u.dia) o.geometry.setAttribute('color', n ? u.noche : u.dia); }
     for (const [m, c] of tintes) { m.color.copy(c); if (n) m.color.multiply(new THREE.Color('#766d63')); }
@@ -56,14 +57,21 @@ export async function iniciar3D(lz) {
   }
   function lamparas(L) { M.lamparas(L); const p = cam.position; L = [...L].sort((a, b) => a.p.distanceTo(p) - b.p.distanceTo(p)); bombitas.forEach((l, i) => { if (L[i]) l.position.copy(L[i].p); l.intensity = L[i] && noche ? 2.2 : 0; }); sucio = true; }
   let tintes = [];
+  // se anota un instante después, cuando muebles y materiales ya quedaron al día
+  let porAnotar = 0;
+  const escribir = () => { clearTimeout(porAnotar); porAnotar = 0; if (mb && d) recuerdo.escribir({ muebles: mb.estado, materiales: M.estado }); };
+  function anotar() { if (recuerdo && !porAnotar) porAnotar = setTimeout(escribir, 200); }
+  if (recuerdo) addEventListener('pagehide', () => { if (porAnotar) escribir(); });
   function amueblar() { if (!d) return; if (mb) { mb.cargar(d, sc, envs); return; } $('barm').textContent = ''; $('barm').append(E('p', 'nota', aviso3)); margen($('barm').offsetHeight); }
   function margen(h) { barH = h; $('tres').style.setProperty('--h', h + 'px'); tam(); }
   const M = revestir(THREE, { DIB, tex, relieve, noiseTex }, { redibujar: () => sucio = true, cambio });
-  const V = { gl, cam, tam, margen, M, hora, noche: () => noche, lamparas, redibujar: () => sucio = true, arriba: () => arriba, cur: () => cur, centro: () => [ov.x, ov.z], camara,
+  const V = { gl, cam, tam, margen, M, hora, noche: () => noche, lamparas, redibujar: () => sucio = true, arriba: () => arriba, cur: () => cur, centro: () => [ov.x, ov.z], camara, guardado: anotar,
     pared: ray => ray.intersectObjects(propios, false).find(h => h.face && Math.abs(h.face.normal.y) < .5 && h.object.visible),
     mirar(x, z) { cur.yaw = Math.atan2(cur.x - x, cur.z - z); cur.pitch = -.3; sucio = true; } };
-  abrirCatalogo(THREE, { canvas, tex, rr, rnd, boucleTex, weaveTex, noiseTex, woodTex, artTV, artPrint }, 'catalogo.bin')
-    .then(C => { mb = amoblar(THREE, C, V); amueblar(); })
+  const antes = recuerdo?.leer();
+  if (antes?.materiales) M.restaurar(antes.materiales);
+  abrirCatalogo(THREE, { canvas, tex, rr, rnd, boucleTex, weaveTex, noiseTex, woodTex, artTV, artPrint }, 'catalogo.bin', q => { aviso3 = q < 99 ? `Cargando muebles… ${q}%` : 'Acomodando los muebles…'; if (!mb) amueblar(); })
+    .then(C => { mb = amoblar(THREE, C, V); if (antes?.muebles) mb.restaurar(antes.muebles); amueblar(); })
     .catch(e => { console.error(e); aviso3 = 'No se pudieron cargar los muebles'; amueblar(); });
   function camino(x, z) { const s = .1, k = (i, j) => i + ',' + j, a = [Math.round(cur.x / s), Math.round(cur.z / s)], P = new Map([[k(...a), null]]), Q = [a]; let bst = a, bd = 1e9; for (let h = 0; h < Q.length && h < 60000; h++) { const [i, j] = Q[h], e = Math.hypot(i * s - x, j * s - z); if (e < bd) bd = e, bst = [i, j]; if (e < .08) break; for (const [u, v] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) { const q = k(i + u, j + v); if (!P.has(q) && pasa((i + u) * s, (j + v) * s)) { P.set(q, [i, j]); Q.push([i + u, j + v]); } } } const L = []; for (let q = bst; q; q = P.get(k(...q))) L.unshift([q[0] * s, q[1] * s]); const li = (p, q) => { const n = Math.ceil(Math.hypot(p[0] - q[0], p[1] - q[1]) / .07); for (let i = 1; i < n; i++) if (!pasa(p[0] + (q[0] - p[0]) * i / n, p[1] + (q[1] - p[1]) * i / n)) return false; return true; }; const o = []; let p = [cur.x, cur.z], i = 0; while (i < L.length) { let f = i; for (let n = L.length - 1; n > i; n--) if (li(p, L[n])) { f = n; break; } o.push(p = L[f]); i = f + 1; } return o; }
   const T = new Map(); let pz = null, mv = 0, ini = null; const J = [0, 0], ray = new THREE.Raycaster();

@@ -161,5 +161,5 @@ varying vec3 vW; varying vec3 vNw; varying vec2 vT; uniform sampler2D tN; unifor
     if (sel.k === 'pared' && !sel.cara) bar.append(E('p', 'nota', 'Tocá una pared para cambiar solo esa'));
   }
 
-  return { montar, ambientar, lamparas, cortar, tocar, mirar, panel, poner, aplicar, elegir: (R, k) => { sel.R = R; sel.k = k; sel.cara = null; }, brillo: v => comun.uBrillo.value = v, noche: n => comun.uLampK.value = n ? 1 : 0, olvidar() { memo = []; }, vaciar() { memo = []; if (d) { vestir(); ambientar(envs); V.cambio(d.R.map(r => r.id)); } }, get sel() { return sel; } };
+  return { montar, ambientar, lamparas, cortar, tocar, mirar, panel, poner, aplicar, elegir: (R, k) => { sel.R = R; sel.k = k; sel.cara = null; }, brillo: v => comun.uBrillo.value = v, noche: n => comun.uLampK.value = n ? 1 : 0, olvidar() { memo = []; }, get estado() { return memo; }, restaurar(q) { memo = q; }, vaciar() { memo = []; if (d) { vestir(); ambientar(envs); V.cambio(d.R.map(r => r.id)); } }, get sel() { return sel; } };
 }

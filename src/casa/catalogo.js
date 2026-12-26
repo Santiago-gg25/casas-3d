@@ -1,11 +1,19 @@
 /* ---------- CATÁLOGO: muebles, materiales y fotos. No sabe nada de la casa ---------- */
 // El paquete (catalogo.bin) lo arma probador/build.mjs. T son los dibujos de tex.js.
-export async function abrirCatalogo(THREE, T, url) {
+export async function abrirCatalogo(THREE, T, url, avance = () => { }) {
 const { canvas, tex, rr, rnd, boucleTex, weaveTex, noiseTex, woodTex, artTV, artPrint } = T;
 const res = await fetch(url); if (!res.ok) throw new Error('No está ' + url);
-const buf = await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+// cuenta lo que va llegando, para mostrar el avance en el teléfono
+const total = +res.headers.get('content-length') || 0; let llegado = 0, visto = -1;
+const contar = new TransformStream({ transform(trozo, c) { llegado += trozo.byteLength; const q = total ? Math.min(99, llegado / total * 100 | 0) : 0; if (q !== visto) avance(visto = q); c.enqueue(trozo); } });
+const buf = await new Response(res.body.pipeThrough(contar).pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 const hl = new Uint32Array(buf, 0, 1)[0], H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl))), B0 = 4 + hl + (4 - hl % 4) % 4;
 const view = (A, [o, l]) => new A(buf, B0 + o, l / A.BYTES_PER_ELEMENT), MATS = H.mats;
+// las formas vienen reordenadas para pesar menos (probador/filtro.mjs): se devuelven a su orden
+if (H.filtro) for (const M of Object.values(H.models)) for (const q of M.parts) {
+  const volver = ([o, l], paso, A) => { const k = A.BYTES_PER_ELEMENT, n = l / k, b = new Uint8Array(buf, B0 + o, l), c = b.slice(); for (let j = 0; j < k; j++) for (let i = 0; i < n; i++) b[i * k + j] = c[j * n + i]; const a = view(A, [o, l]); for (let i = paso; i < n; i++) a[i] += a[i - paso]; };
+  volver(q.p, 4, Uint16Array); volver(q.n, 4, Uint8Array); if (!q.uf) volver(q.uv, 2, Uint16Array); volver(q.i, 1, q.big ? Uint32Array : Uint16Array);
+}
 const imgs = await Promise.all(H.tex.map(async r => { const im = new Image(), u = URL.createObjectURL(new Blob([view(Uint8Array, r)], { type: 'image/webp' })); im.src = u; await im.decode(); URL.revokeObjectURL(u); return im; }));
 const relB = boucleTex(), relW = weaveTex(), relN = noiseTex(), wood = woodTex();
 const UD = { value: new THREE.Color(1, 1, 1) }, f3 = v => Number(v).toFixed(3);
