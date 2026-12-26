@@ -127,10 +127,9 @@ export function amoblar(THREE, C, V) {
   function down(x, y) {
     if (!d || panel === 'cat' || panel === 'cred' || panel === 'sup' || panel === 'est') return false;
     if (sel && perilla.visible) { apuntar(x, y); rg.updateMatrixWorld(true); const k = perilla.getWorldPosition(new THREE.Vector3()).project(cam); if (k.z < 1 && Math.hypot((k.x + 1) / 2 * innerWidth - x, (1 - k.y) / 2 * innerHeight - y) < 32) { drag = { tipo: 'gira', it: sel }; return true; } }
-    const h = tocado(x, y); if (!h) return false;
-    if (h.it === sel) { agarrar(sel, h, x, y); return true; }
-    if (V.arriba() && !(h.it.rug && sel)) { elegir(h.it); agarrar(h.it, h, x, y); return true; }
-    return false;
+    // Solo se arrastra lo ya elegido: si no, el dedo gira la vista (un toque sin arrastrar elige).
+    const h = tocado(x, y); if (!h || h.it !== sel) return false;
+    agarrar(sel, h, x, y); return true;
   }
   function move(x, y) {
     if (!drag) return false; const it = drag.it; apuntar(x, y);
