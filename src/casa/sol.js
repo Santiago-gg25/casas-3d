@@ -28,7 +28,7 @@ export function crearSol(THREE, gl) {
 
   /* ----- la casa: ventanas al exterior y hacia dónde miran ----- */
   function casa(D) {
-    d = D; vanos = d.AB.filter(a => a.ext && (a.tipo === 'ventana' || a.tipo === 'ventanal')).map(a => { const s = a.l[0] === -1 ? -1 : 1; return { R: Math.max(...a.l), nx: a.ax ? s : 0, nz: a.ax ? 0 : s, L: a.ax ? a.z1 - a.z0 : a.x1 - a.x0, alto: a.tipo === 'ventanal' ? 2.2 : 1.15 }; });
+    d = D; vanos = d.AB.filter(a => a.sale && (a.tipo === 'ventana' || a.tipo === 'ventanal')).map(a => { const s = a.sale; return { R: a.l[s > 0 ? 0 : 1], nx: a.ax ? s : 0, nz: a.ax ? 0 : s, L: a.ax ? a.z1 - a.z0 : a.x1 - a.x0, alto: a.tipo === 'ventanal' ? 2.2 : 1.15 }; });
     // el frente es el lado con más vidrio
     const lados = {}; for (const v of vanos) { const k = Math.round(Math.atan2(v.nx, -v.nz) / G + 360) % 360; lados[k] = (lados[k] || 0) + v.L * v.alto; }
     frente = +(Object.entries(lados).sort((a, b) => b[1] - a[1])[0]?.[0] ?? 180);
