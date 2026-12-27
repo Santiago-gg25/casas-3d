@@ -3,6 +3,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" content="#ded6c9">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600&display=swap">
 <link rel="stylesheet" href="src/estilo.css">
+<!-- se piden todos juntos: si no, el navegador los descubre de a uno -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+<link rel="modulepreload" href="src/comun.js"><link rel="modulepreload" href="src/archivo.js"><link rel="modulepreload" href="src/plano/lector.js"><link rel="modulepreload" href="src/plano/luz.js"><link rel="modulepreload" href="src/plano/escena.js"><link rel="modulepreload" href="src/casa/visor.js"><link rel="modulepreload" href="src/casa/catalogo.js"><link rel="modulepreload" href="src/casa/materiales.js"><link rel="modulepreload" href="src/casa/muebles.js"><link rel="modulepreload" href="src/casa/estilos.js"><link rel="modulepreload" href="src/casa/sol.js"><link rel="modulepreload" href="src/casa/tex.js">
 </head><body>
 <div id="tres" hidden><canvas id="c3" aria-label="Casa en 3D"></canvas><div id="nomb"></div><div class="arr"><span class="pi" id="titulo"></span><button class="pi" id="modo"></button></div><div id="joy" role="img" aria-label="Palanca para caminar"><i></i></div><div id="barm"></div></div>
 <div id="aviso" role="status" hidden></div><div id="carga" role="status" hidden><span></span><i><span id="av"></span></i></div>
