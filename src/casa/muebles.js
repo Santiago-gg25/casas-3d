@@ -1,4 +1,5 @@
 import { $, E, kk, aviso } from '../comun.js';
+import { CIUDADES, RUMBOS, DESDE, HASTA } from './sol.js';
 import { ESTILOS, amueblarSolo } from './estilos.js';
 /* ---------- MUEBLES: poner, mover y girar en la casa que salió del plano ---------- */
 // C: catálogo (catalogo.js). V: lo que presta el visor (tres.js).
@@ -153,7 +154,7 @@ export function amoblar(THREE, C, V) {
   function elegir(it) { sel = it; panel = it ? 'mueble' : 'ini'; ui(); aroSel(); V.redibujar(); if (!it) aviso(''); else aviso(it.o.w ? 'Arrastralo a lo largo de las paredes' : it.o.s ? 'Arrastralo al piso o arriba de un mueble' : 'Arrastralo con el dedo. Para girarlo, mové el círculo blanco', 3000); }
   function ui() {
     bar.textContent = '';
-    if (panel === 'ini') { const f = E('div', 'fila'); f.append(E('button', 'b p', 'Estilos', () => ir('est')), E('button', 'b', 'Muebles', () => ir('cat')), E('button', 'b', 'Materiales', () => { const u = V.cur(), o = V.arriba() ? [...d.R].sort((a, b) => b.a - a.a)[0] : ambiente(u.x, u.z); M.elegir(o.id, 'piso'); ir('sup'); }), E('button', 'b x', V.noche() ? 'Día' : 'Noche', () => { V.hora(!V.noche()); cambio(); ui(); })); bar.append(f); }
+    if (panel === 'ini') { const f = E('div', 'fila'); f.append(E('button', 'b p', 'Estilos', () => ir('est')), E('button', 'b', 'Muebles', () => ir('cat')), E('button', 'b', 'Materiales', () => { const u = V.cur(), o = V.arriba() ? [...d.R].sort((a, b) => b.a - a.a)[0] : ambiente(u.x, u.z); M.elegir(o.id, 'piso'); ir('sup'); }), E('button', 'b x', 'Sol', () => { if (!V.sol.est.on) V.sol.poner({ on: true }); ir('sol'); })); bar.append(f); }
     if (panel === 'est') {
       titulo('Elegir un estilo', () => ir('ini'));
       const c = E('div'); c.id = 'cat'; c.className = 'est';
@@ -161,6 +162,8 @@ export function amoblar(THREE, C, V) {
       bar.append(c, E('p', 'nota', 'Reemplaza los muebles y materiales que tengas puestos'));
       if (items.length) bar.append(E('button', 'cr', 'Vaciar la casa', () => { vaciar(); estilo = null; M.vaciar(); guardar(); cambio(); ui(); }));
     }
+    if (panel === 'sol') panelSol();
+    V.sol.brujula(panel === 'sol');
     if (panel === 'sup') M.panel(bar, t => titulo(t, () => ir('ini')), ui);
     if (panel === 'cat') {
       titulo('Agregar mueble', () => ir('ini'));
@@ -181,6 +184,30 @@ export function amoblar(THREE, C, V) {
     }
     V.margen(bar.offsetHeight);
   }
+
+  /* ----- el sol: estación, hora y hacia dónde mira ----- */
+  const reloj = h => `${h | 0}:${String(h % 1 * 60 | 0).padStart(2, '0')}`;
+  function panelSol() {
+    const S = V.sol, q = S.est, sabe = S.rumbo() !== null;
+    titulo('Luz del sol', () => ir('ini'));
+    const c = E('div', 'chips'); for (const [t, p, ok] of [['Verano', { on: true, verano: true }, q.on && q.verano], ['Invierno', { on: true, verano: false }, q.on && !q.verano], ['Luz pareja', { on: false }, !q.on]]) { const b = E('button', '', t, () => { S.poner(p); ui(); }); b.setAttribute('aria-pressed', ok); c.append(b); } bar.append(c);
+    if (q.on && sabe) {
+      const L = S.horas(), franja = E('div', 'franja'), r = E('input'), t = E('p', 'nota hora');
+      franja.style.background = `linear-gradient(90deg, ${L.map(([, s], i) => `${s ? '#f0b23c' : '#d8ccb8'} ${i / L.length * 100}% ${(i + 1) / L.length * 100}%`).join()})`;
+      const con = L.filter(x => x[1]);
+      const rotular = () => { const x = L.find(x => x[0] === q.hora); t.textContent = ''; t.append(E('b', '', reloj(q.hora) + ' h'), E('span', '', V.noche() ? 'De noche' : x?.[1] ? 'Entra sol directo' : 'Sin sol directo')); };
+      r.type = 'range'; r.min = DESDE; r.max = HASTA; r.step = .25; r.value = q.hora; r.setAttribute('aria-label', 'Hora del día'); r.oninput = () => { S.poner({ hora: +r.value }); rotular(); };
+      rotular(); bar.append(t, r, franja, E('p', 'nota', S.sinVentanas ? 'Este plano no tiene ventanas al exterior' : con.length ? `Entra sol de ${tramos(L)}` : 'En esta época no entra sol directo'));
+    }
+    if (S.fija) bar.append(E('p', 'nota chica', `La ventana principal mira al ${RUMBOS[S.rumbo()][1].toLowerCase()} · ${q.ciudad}. Orientativo: no cuenta edificios de enfrente.`));
+    else {
+      const lista = (nombre, ops, elegido, poner) => { const l = E('label', 'lista'), x = E('select'); for (const [v, t] of ops) { const o = E('option', '', t); o.value = v; o.selected = v === elegido; x.append(o); } x.onchange = () => { poner(x.value); ui(); }; l.append(E('span', '', nombre), x); return l; };
+      const f = E('div', 'fila'), ops = RUMBOS.map(([, largo], i) => [String(i), largo]); if (!sabe) ops.unshift(['', 'Elegir…']);
+      f.append(lista('Ventana principal', ops, sabe ? String(S.rumbo()) : '', v => { if (v === '') return; S.orientar(+v); S.poner({ on: true }); }), lista('Ciudad', Object.keys(CIUDADES).map(k => [k, k]), q.ciudad, v => S.poner({ ciudad: v })));
+      bar.append(f);
+    }
+  }
+  const tramos = L => { const T = []; L.forEach(([h, s], i) => { if (!s) return; if (T.length && h - T.at(-1)[1] <= .75) T.at(-1)[1] = h + .25; else T.push([h, h + .25]); }); return T.map(([a, b]) => `${reloj(a)} a ${reloj(b)}`).join(' y '); };
 
   /* ----- entrar a una casa ----- */
   function cargar(D, escena, E3) {

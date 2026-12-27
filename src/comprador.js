@@ -21,11 +21,11 @@ async function entrar() {
     // solo nombres simples: el enlace no puede pedir otros archivos
     if (!/^[a-z0-9-]+$/.test(nombre)) throw new Error('sin casa');
     const res = await fetch(`casas/${nombre}.json`); if (!res.ok) throw new Error('sin casa');
-    const { p, esc, noms, titulo } = leerCasa(await res.json()), am = ambientes(p, p.A, Math.sqrt(esc.x * esc.z));
+    const { p, esc, noms, titulo, sol } = leerCasa(await res.json()), am = ambientes(p, p.A, Math.sqrt(esc.x * esc.z));
     const rotulo = r => noms.find(n => am.L[(n.y | 0) * p.W + (n.x | 0)] === r.id)?.n || '';
     document.title = titulo; $('titulo').textContent = titulo;
     const visor = await iniciar3D($('c3'), recuerdoDe(nombre)), d = await armar3D(p, esc, rotulo, v => $('av').style.transform = `scaleX(${v})`);
-    $('tres').hidden = false; visor.mostrar(d); cargar();
+    $('tres').hidden = false; visor.mostrar(d, sol); cargar();
     if (location.hash === '#prueba') window.T = { d3: visor, get mb() { return visor.muebles; } };
   } catch (e) {
     console.error(e); cargar();
